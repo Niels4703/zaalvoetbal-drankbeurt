@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#101b2c"/>
+  <circle cx="256" cy="256" r="151" fill="none" stroke="#8bd6b8" stroke-width="18"/>
+  <path d="M256 105v302M105 256h302M149 149l214 214m0-214L149 363" stroke="#8bd6b8" stroke-width="13" opacity=".8"/>
+  <text x="256" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="90" fill="#fff">ZD</text>
+</svg>

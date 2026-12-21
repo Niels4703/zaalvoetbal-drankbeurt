@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101b2c">
+    <meta name="description" content="De speeldagen, spelers en drankbeurten van Zaalvoetbal Drankbeurt.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Drankbeurt">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Zaalvoetbal Drankbeurt</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Zaalvoetbal Drankbeurt, start">
+          <span class="brand-mark" aria-hidden="true">ZD</span>
+          <span><strong>Zaalvoetbal</strong><small>DRANKBEURT</small></span>
+        </a>
+        <button id="logout-button" class="quiet-button logout-button" type="button" hidden>Wissel code</button>
+      </header>
+
+      <main>
+        <section id="loading-screen" class="center-card" aria-live="polite">
+          <span class="loader" aria-hidden="true"></span>
+          <p>Even laden…</p>
+        </section>
+
+        <section id="login-screen" class="center-card login-card" hidden>
+          <span class="eyebrow">ALLEEN VOOR HET TEAM</span>
+          <h1>Welkom terug.</h1>
+          <p>Vul de teampincode in om de speeldag en drankbeurten te bekijken.</p>
+          <form id="login-form" class="stack-form">
+            <label for="team-code">Teampincode</label>
+            <input id="team-code" name="team-code" type="password" inputmode="text" autocomplete="current-password" placeholder="Jouw teampincode" required>
+            <button class="primary-button" type="submit">Naar het team <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="login-error" class="form-error" role="alert"></p>
+        </section>
+
+        <section id="app-screen" hidden>
+          <div class="intro-row">
+            <div>
+              <span class="eyebrow">ONS TEAM · OM DE WEEK</span>
+              <h1>Wie is erbij?</h1>
+            </div>
+            <span class="live-pill"><i></i> Live</span>
+          </div>
+
+          <div id="notice-region" aria-live="polite"></div>
+
+          <nav class="tabs" aria-label="Hoofdnavigatie">
+            <button class="tab-button is-active" data-tab="matchday" type="button"><span aria-hidden="true">◷</span> Speeldag</button>
+            <button class="tab-button" data-tab="players" type="button"><span aria-hidden="true">♧</span> Stand &amp; Spelers</button>
+            <button class="tab-button" data-tab="history" type="button"><span aria-hidden="true">↺</span> Historie</button>
+          </nav>
+
+          <section id="tab-matchday" class="tab-panel">
+            <article class="date-card">
+              <div>
+                <span class="eyebrow">VOLGENDE SPEELDAG</span>
+                <h2 id="match-date">Laden…</h2>
+                <p id="date-subtitle">Pas de datum aan wanneer nodig.</p>
+              </div>
+              <button id="change-date-button" class="outline-button" type="button">Wijzig datum</button>
+            </article>
+
+            <article class="count-card">
+              <div class="count-copy">
+                <span class="eyebrow">AANWEZIG</span>
+                <p id="attendance-summary">0 / 10 spelers <span>(0 vast + 0 gasten)</span></p>
+              </div>
+              <span id="attendance-status" class="count-status">Nog niet genoeg</span>
+              <div class="progress-track"><span id="attendance-progress"></span></div>
+            </article>
+
+            <article class="drink-card">
+              <div class="drink-card-top">
+                <div>
+                  <span class="eyebrow">DE DRANKBEURT</span>
+                  <h2>Wie neemt mee?</h2>
+                </div>
+                <span class="cup-icon" aria-hidden="true">✦</span>
+              </div>
+              <p id="drink-description" class="muted-copy">Zet spelers op aanwezig om de beurt te berekenen.</p>
+              <div id="drink-ranking" class="drink-ranking"></div>
+            </article>
+
+            <div class="section-heading">
+              <div><h2>Spelers</h2><p>Tik op het schuifje om je aan- of af te melden.</p></div>
+              <span id="active-player-count" class="subtle-count"></span>
+            </div>
+            <div id="player-list" class="player-list"></div>
+            <button id="finish-button" class="primary-button finish-button" type="button">Speeldag afronden <span aria-hidden="true">→</span></button>
+            <p class="fine-print">De drankbeurt is gebaseerd op aanwezigen en eerdere speeldagen.</p>
+          </section>
+
+          <section id="tab-players" class="tab-panel" hidden>
+            <div class="section-heading page-heading">
+              <div><span class="eyebrow">EERLIJK VERDEELD</span><h2>Stand &amp; Spelers</h2><p>Iedereen begint op nul. Wie vaak speelt, komt vanzelf aan de beurt.</p></div>
+            </div>
+            <article class="panel-card">
+              <div class="panel-title"><div><h3>Drankbeurt-stand</h3><p>Op basis van afgeronde speeldagen</p></div><span class="table-icon" aria-hidden="true">↗</span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Speler</th><th>Aanwezig</th><th>Drank</th><th>Score</th></tr></thead>
+                  <tbody id="stand-table"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-title"><div><h3>Spelers beheren</h3><p>Nieuwe teamgenoten toevoegen of spelers archiveren.</p></div></div>
+              <form id="add-player-form" class="add-player-form">
+                <label class="sr-only" for="player-name">Naam van nieuwe speler</label>
+                <input id="player-name" name="player-name" maxlength="60" placeholder="Naam van speler" required>
+                <button class="primary-button compact-button" type="submit">Toevoegen</button>
+              </form>
+              <div id="roster-list" class="roster-list"></div>
+            </article>
+          </section>
+
+          <section id="tab-history" class="tab-panel" hidden>
+            <div class="section-heading page-heading">
+              <div><span class="eyebrow">ALLE SPEELDAGEN</span><h2>Historie</h2><p>Terugkijken en zo nodig de drankbeurt corrigeren.</p></div>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </section>
+          <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+      <footer class="footer">Gemaakt voor de derde helft <span aria-hidden="true">✦</span></footer>
+    </div>
+
+    <dialog id="date-dialog" class="app-dialog">
+      <form id="date-form" method="dialog">
+        <span class="eyebrow">SPEELDAG AANPASSEN</span>
+        <h2>Nieuwe datum</h2>
+        <p>De wijziging is meteen zichtbaar voor iedereen in het team.</p>
+        <label for="new-date">Datum</label>
+        <input id="new-date" type="date" required>
+        <div class="dialog-actions">
+          <button class="outline-button" type="button" data-close="date-dialog">Annuleren</button>
+          <button class="primary-button" type="submit">Opslaan</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="finish-dialog" class="app-dialog">
+      <form id="finish-form" method="dialog">
+        <span class="eyebrow">SPEELDAG AFRONDEN</span>
+        <h2>Is iedereen klaar?</h2>
+        <p id="finish-summary">Bevestig de aantallen en kies wie het drinken meeneemt.</p>
+        <label for="drink-player-select">Drankbeurt</label>
+        <select id="drink-player-select"></select>
+        <div class="dialog-actions">
+          <button class="outline-button" type="button" data-close="finish-dialog">Terug</button>
+          <button class="primary-button" type="submit">Afronden</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="history-dialog" class="app-dialog">
+      <form id="history-form" method="dialog">
+        <span class="eyebrow">HISTORIE CORRIGEREN</span>
+        <h2 id="history-dialog-title">Drankbeurt aanpassen</h2>
+        <p>De correctie wordt direct opgeslagen voor iedereen in het team.</p>
+        <label for="history-drink-select">Drank meegenomen door</label>
+        <select id="history-drink-select"></select>
+        <div class="dialog-actions">
+          <button class="outline-button" type="button" data-close="history-dialog">Annuleren</button>
+          <button class="primary-button" type="submit">Opslaan</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
