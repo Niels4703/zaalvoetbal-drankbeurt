@@ -388,6 +388,9 @@ function render() {
   $("#date-subtitle").textContent = session ? "Pas de datum aan wanneer nodig." : "We maken automatisch een speeldag aan.";
   $("#change-date-button").disabled = !session;
   $("#attendance-summary").innerHTML = `${totals.total} / ${MIN_PLAYERS} spelers <span>(${totals.present} vast + ${totals.guests} gasten)</span>`;
+  const countCard = $(".count-card");
+  countCard.classList.toggle("is-ready", totals.total >= MIN_PLAYERS);
+  countCard.classList.toggle("is-insufficient", totals.total < MIN_PLAYERS);
   const countStatus = $("#attendance-status");
   countStatus.textContent = totals.total >= MIN_PLAYERS ? "Team compleet" : "Nog niet genoeg";
   countStatus.classList.toggle("is-ready", totals.total >= MIN_PLAYERS);

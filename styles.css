@@ -28,7 +28,8 @@ button { cursor: pointer; }
 .page-shell { width: min(100% - 32px, 760px); margin: 0 auto; padding-bottom: 30px; }
 .topbar { height: 74px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; gap: 11px; align-items: center; color: var(--ink); text-decoration: none; }
-.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: var(--mint); background: var(--navy); font-family: Manrope, sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -.05em; }
+.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: var(--mint); background: var(--navy); }
+.brand-mark svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; }
 .brand strong, .brand small { display: block; }
 .brand strong { font-family: Manrope, sans-serif; font-size: 14px; line-height: 1.15; }
 .brand small { margin-top: 3px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
@@ -78,11 +79,14 @@ main { min-height: calc(100vh - 130px); }
 .date-card .outline-button { flex: 0 0 auto; min-height: 40px; padding: 0 12px; border-color: #ffffff2c; color: #fff; background: #ffffff0d; font-size: 11px; }
 .date-card .outline-button:hover { background: #ffffff1a; }
 
-.count-card { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 12px; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.count-card { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 12px; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); transition: background-color .25s ease, border-color .25s ease; }
+.count-card.is-insufficient { border-color: #e8c3c0; background: #fff3f2; }
+.count-card.is-ready { border-color: #b9dfc9; background: #eff8f2; }
 .count-copy p { margin: 6px 0 0; font-family: Manrope, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -.03em; }
 .count-copy p span { color: var(--muted); font-family: "DM Sans", sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0; }
 .count-status { padding: 6px 9px; border-radius: 20px; color: var(--amber); background: var(--soft-amber); font-size: 10px; font-weight: 700; white-space: nowrap; }
-.count-status.is-ready { color: var(--green); background: var(--soft-green); }
+.count-card.is-insufficient .count-status { color: #9e3d3d; background: #f9dfdc; }
+.count-card.is-ready .count-status { color: var(--green); background: var(--soft-green); }
 .progress-track { grid-column: 1 / -1; height: 5px; border-radius: 5px; background: #edf0f2; overflow: hidden; }
 .progress-track span { width: 0; height: 100%; display: block; border-radius: inherit; background: #62bb8c; transition: width .25s ease; }
 
